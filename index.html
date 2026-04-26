@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отель Гильберта — Парадокс бесконечности</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Segoe UI',Tahoma,sans-serif;
+    background:#0a0e1a;
+    color:#c8d6e5;
+    line-height:1.6;
+    overflow-x:hidden;
+    scroll-behavior:smooth
+  }
+  h1,h2,h3{color:#fff;font-weight:600}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,#0a0e1a 0%,#151b2d 50%,#0a0e1a 100%);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem;
+    position:relative;
+    overflow:hidden
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(circle at 20% 50%,rgba(0,212,255,0.06) 0%,transparent 50%),
+               radial-gradient(circle at 80% 20%,rgba(138,43,226,0.06) 0%,transparent 50%);
+    animation:bgPulse 8s ease-in-out infinite
+  }
+  @keyframes bgPulse{0%,100%{opacity:.6}50%{opacity:1}}
+  .hero h1{
+    font-size:clamp(2.5rem,6vw,5rem);
+    margin-bottom:1rem;
+    text-shadow:0 0 40px rgba(0,212,255,0.3);
+    animation:fadeInUp 1s ease-out both
+  }
+  .hero span{color:#00d4ff;position:relative}
+  .hero span::after{
+    content:"";
+    position:absolute;
+    bottom:-4px;left:0;width:100%;height:2px;
+    background:linear-gradient(90deg,transparent,#00d4ff,transparent);
+    animation:underlineGrow 1.5s ease-out 0.8s both
+  }
+  @keyframes underlineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .subtitle{
+    font-size:1.3rem;
+    color:#7a9cc6;
+    max-width:600px;
+    margin-bottom:2rem;
+    animation:fadeInUp 1s ease-out 0.3s both
+  }
+  .btn{
+    display:inline-block;
+    padding:14px 36px;
+    background:#00d4ff;
+    color:#0a0e1a;
+    font-weight:700;
+    border-radius:8px;
+    text-decoration:none;
+    transition:.3s;
+    cursor:pointer;
+    border:none;
+    font-size:1rem;
+    position:relative;
+    overflow:hidden;
+    animation:fadeInUp 1s ease-out 0.5s both
+  }
+  .btn::after{
+    content:"";
+    position:absolute;
+    top:0;left:-100%;width:100%;height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,0.3),transparent);
+    transition:.5s
+  }
+  .btn:hover::after{left:100%}
+  .btn:hover{
+    background:#00a8cc;
+    transform:translateY(-2px);
+    box-shadow:0 8px 25px rgba(0,212,255,0.3)
+  }
+  .scroll{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.5rem;
+    margin-top:3rem;
+    color:#4a5d7a;
+    font-size:.9rem;
+    animation:fadeInUp 1s ease-out 0.7s both
+  }
+  .scroll::after{
+    content:"↓";
+    font-size:1.5rem;
+    animation:bounce 1.5s infinite
+  }
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  @keyframes fadeInUp{
+    from{opacity:0;transform:translateY(30px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+
+  /* Layout */
+  .container{max-width:1100px;margin:0 auto;padding:2rem}
+  .section{
+    padding:5rem 1rem;
+    border-top:1px solid #1a2332;
+    opacity:0;
+    transform:translateY(40px);
+    transition:opacity .8s ease-out,transform .8s ease-out
+  }
+  .section.visible{opacity:1;transform:translateY(0)}
+  .section h2{
+    font-size:2.2rem;
+    margin-bottom:2rem;
+    text-align:center;
+    position:relative;
+    display:inline-block;
+    width:100%
+  }
+  .section h2::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    background:#00d4ff;
+    margin:.6rem auto 0;
+    border-radius:2px
+  }
+
+  /* Cards */
+  .card{
+    background:#111827;
+    border-radius:16px;
+    padding:2rem;
+    margin-bottom:1.5rem;
+    border:1px solid #1e293b;
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+    opacity:0;
+    transform:translateY(30px);
+    animation:cardEnter .7s ease-out forwards
+  }
+  .card.visible{opacity:1;transform:translateY(0)}
+  .card:nth-child(1){animation-delay:.1s}
+  .card:nth-child(2){animation-delay:.2s}
+  .card:nth-child(3){animation-delay:.3s}
+  .card:nth-child(4){animation-delay:.4s}
+  .card:hover{
+    border-color:#00d4ff;
+    box-shadow:0 4px 20px rgba(0,212,255,0.08);
+    transform:translateY(-4px)
+  }
+  .card h3{color:#00d4ff;margin-bottom:1rem;font-size:1.3rem}
+  .card p{margin-bottom:.6rem}
+  .card b{color:#fff}
+
+  .highlight{
+    background:#00d4ff11;
+    border-left:4px solid #00d4ff;
+    padding:1.2rem 1.5rem;
+    border-radius:0 8px 8px 0;
+    margin:1rem 0;
+    animation:fadeInUp .6s ease-out both
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+
+  .tag{
+    display:inline-block;
+    padding:4px 14px;
+    background:#00d4ff22;
+    color:#00d4ff;
+    border-radius:20px;
+    font-size:.85rem;
+    font-weight:600;
+    margin:2px;
+    transition:.3s
+  }
+  .tag:hover{background:#00d4ff33;transform:scale(1.05)}
+
+  /* Interactive panels */
+  .interactive{
+    background:#0f1623;
+    border-radius:16px;
+    padding:2rem;
+    margin-bottom:2rem;
+    border:1px solid #1e293b;
+    animation:fadeInUp .6s ease-out both
+  }
+  .controls{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+  .controls .btn{background:#00d4ff;color:#0a0e1a}
+  .controls .btn.secondary{background:#1e293b;color:#c8d6e5;border:1px solid #334155}
+  .controls .btn.secondary:hover{background:#334155}
+  .log{
+    margin-top:1rem;
+    padding:1rem;
+    background:#0a0e1a;
+    border-radius:8px;
+    font-family:'Fira Code',monospace;
+    font-size:.9rem;
+    min-height:60px;
+    max-height:200px;
+    overflow-y:auto;
+    border:1px solid #1e293b;
+    transition:all .3s
+  }
+  .formula{
+    text-align:center;
+    font-family:'Fira Code',monospace;
+    font-size:1.2rem;
+    color:#00d4ff;
+    background:#00d4ff11;
+    padding:1rem;
+    border-radius:8px;
+    margin:1rem 0;
+    letter-spacing:1px;
+    animation:pulse 3s infinite
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,.2)}50%{box-shadow:0 0 15px 5px rgba(0,212,255,.1)}}
+  .input-group{display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+  .input-group label{color:#7a9cc6;font-size:.9rem}
+  .input-group input{
+    background:#0a0e1a;
+    border:1px solid #1e293b;
+    color:#fff;
+    padding:.6rem .8rem;
+    border-radius:6px;
+    width:80px;
+    text-align:center;
+    font-size:1rem;
+    transition:.3s
+  }
+  .input-group input:focus{outline:none;border-color:#00d4ff;box-shadow:0 0 10px rgba(0,212,255,.15)}
+
+  /* Room grid */
+  .room-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(60px,1fr));
+    gap:.5rem;
+    max-width:600px;
+    margin:1rem auto;
+    perspective:800px
+  }
+  .room{
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-weight:700;
+    font-size:.85rem;
+    position:relative;
+    transition:all .5s cubic-bezier(.4,0,.2,1);
+    cursor:default;
+    transform-style:preserve-3d;
+    border:2px solid transparent
+  }
+  .room.occupied{
+    background:linear-gradient(135deg,#1e3a5f,#162744);
+    color:#00d4ff;
+    border-color:#2a4a6f;
+    animation:roomIn .4s ease-out both
+  }
+  .room.free{
+    background:#0f1623;
+    color:#4a5d7a;
+    border-color:#1e293b;
+    animation:roomOut .4s ease-out both
+  }
+  .room.new{
+    background:linear-gradient(135deg,#ff6b6b,#ee5a5a);
+    color:#fff;
+    border-color:#ff9999;
+    animation:newGuest 1s ease-out both
+  }
+  .room.moving{
+    background:linear-gradient(135deg,#ffd93d,#f5c518);
+    color:#0a0e1a;
+    border-color:#ffe066;
+    transform:scale(1.15) translateZ(20px);
+    box-shadow:0 10px 30px rgba(255,217,61,.4);
+    z-index:10
+  }
+  .room.leaving{
+    background:linear-gradient(135deg,#a78bfa,#8b5cf6);
+    color:#fff;
+    border-color:#c4b5fd;
+    transform:scale(0.85) translateZ(-10px);
+    opacity:.7
+  }
+  .room.highlight{
+    box-shadow:0 0 20px rgba(0,212,255,.5);
+    transform:scale(1.05)
+  }
+  @keyframes roomIn{
+    from{opacity:0;transform:scale(.5) rotateY(90deg)}
+    to{opacity:1;transform:scale(1) rotateY(0)}
+  }
+  @keyframes roomOut{
+    from{opacity:1;transform:scale(1)}
+    to{opacity:.6;transform:scale(.85)}
+  }
+  @keyframes newGuest{
+    0%{opacity:0;transform:scale(0) rotate(-180deg)}
+    60%{transform:scale(1.1) rotate(10deg)}
+    100%{opacity:1;transform:scale(1) rotate(0)}
+  }
+
+  /* Progress */
+  .progress{
+    display:flex;
+    gap:1.5rem;
+    justify-content:center;
+    flex-wrap:wrap;
+    margin:2rem 0
+  }
+  .prog-item{
+    text-align:center;
+    padding:1.5rem;
+    background:#111827;
+    border-radius:12px;
+    border:1px solid #1e293b;
+    min-width:140px;
+    transition:.4s;
+    opacity:0;
+    transform:scale(.9);
+    animation:scaleIn .5s ease-out forwards
+  }
+  .prog-item:nth-child(1){animation-delay:.1s}
+  .prog-item:nth-child(2){animation-delay:.25s}
+  .prog-item:nth-child(3){animation-delay:.4s}
+  .prog-item:hover{transform:translateY(-5px);border-color:#00d4ff}
+  .prog-item h4{font-size:1.6rem;color:#00d4ff;margin-bottom:.5rem}
+  .prog-item p{color:#7a9cc6;font-size:.9rem}
+  @keyframes scaleIn{to{opacity:1;transform:scale(1)}}
+
+  /* Timeline / Steps */
+  .steps{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    margin:1.5rem 0
+  }
+  .step{
+    display:flex;
+    align-items:center;
+    gap:1rem;
+    padding:1rem;
+    background:#111827;
+    border-radius:10px;
+    border:1px solid #1e293b;
+    opacity:0;
+    transform:translateX(-20px);
+    transition:all .4s
+  }
+  .step.visible{opacity:1;transform:translateX(0)}
+  .step-number{
+    width:36px;height:36px;
+    display:flex;align-items:center;justify-content:center;
+    background:#00d4ff22;
+    color:#00d4ff;
+    border-radius:50%;
+    font-weight:700;
+    flex-shrink:0
+  }
+  .step-content{flex:1}
+  .step-content b{color:#fff}
+
+  /* Cantor visualization */
+  .cantor-viz{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:.5rem;
+    max-width:400px;
+    margin:1rem auto;
+  }
+  .cantor-cell{
+    aspect-ratio:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#111827;
+    border:1px solid #1e293b;
+    border-radius:8px;
+    font-size:.8rem;
+    color:#7a9cc6;
+    transition:all .3s
+  }
+  .cantor-cell.active{
+    background:linear-gradient(135deg,#00d4ff,#0099cc);
+    color:#fff;
+    border-color:#00d4ff;
+    transform:scale(1.1);
+    box-shadow:0 0 15px rgba(0,212,255,.3)
+  }
+
+  /* Footer */
+  .footer{
+    text-align:center;
+    padding:3rem 2rem;
+    background:#070a12;
+    border-top:1px solid #1a2332;
+    color:#4a5d7a;
+    font-size:.9rem
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-track{background:#0a0e1a}
+  ::-webkit-scrollbar-thumb{background:#1e293b;border-radius:4px}
+  ::-webkit-scrollbar-thumb:hover{background:#334155}
+
+  /* Responsive */
+  @media(max-width:600px){
+    .room-grid{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+    .cantor-viz{grid-template-columns:repeat(4,1fr)}
+    .controls{flex-direction:column;align-items:stretch}
+    .controls .btn{width:100%}
+  }
+
+  /* ===== Scroll & Interactive Animations ===== */
+  .particles{
+    position:absolute;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0
+  }
+  .particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:rgba(0,212,255,0.4);
+    border-radius:50%;
+    animation:float linear infinite;
+    pointer-events:none
+  }
+  @keyframes float{
+    0%{transform:translateY(100vh) scale(0);opacity:0}
+    10%{opacity:1}
+    90%{opacity:1}
+    100%{transform:translateY(-10vh) scale(1);opacity:0}
+  }
+
+  /* Card glow effect on hover */
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    border-radius:16px;
+    background:linear-gradient(135deg,transparent,rgba(0,212,255,0.1),transparent);
+    opacity:0;
+    transition:opacity .4s;
+    z-index:-1;
+    pointer-events:none
+  }
+  .card:hover::before{opacity:1}
+
+  /* Step connector line animation */
+  .step{
+    position:relative;
+    overflow:hidden
+  }
+  .step::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:3px;
+    height:0;
+    background:linear-gradient(180deg,#00d4ff,transparent);
+    transition:height .6s ease-out;
+    border-radius:0 0 2px 2px
+  }
+  .step.visible::after{height:100%}
+
+  /* Progress counter glow */
+  .prog-item h4{
+    text-shadow:0 0 10px rgba(0,212,255,0.2);
+    transition:text-shadow .3s
+  }
+  .prog-item:hover h4{text-shadow:0 0 20px rgba(0,212,255,0.5)}
+
+  /* Parallax tilt for hero */
+  .hero > *:not(.particles){position:relative;z-index:1}
+
+  /* Scroll-driven section accent */
+  .section::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,#00d4ff,transparent);
+    transition:width 1s ease-out
+  }
+  .section.visible::before{width:100px}
+
+  /* Interactive cursor trail for room grid */
+  .room-grid:hover .room{transition:all .3s}
+
+  /* Tag magnetic effect */
+  .tag:hover{
+    box-shadow:0 0 15px rgba(0,212,255,0.2);
+    letter-spacing:.5px
+  }
+
+  /* Floating math symbols in background */
+  .math-symbol{
+    position:absolute;
+    font-family:'Fira Code',monospace;
+    font-size:2rem;
+    color:rgba(0,212,255,0.06);
+    pointer-events:none;
+    animation:symbolFloat 20s linear infinite;
+    z-index:0
+  }
+  @keyframes symbolFloat{
+    0%{transform:translate(0,0) rotate(0deg)}
+    25%{transform:translate(30px,-30px) rotate(5deg)}
+    50%{transform:translate(-20px,-60px) rotate(-3deg)}
+    75%{transform:translate(20px,-90px) rotate(2deg)}
+    100%{transform:translate(0,-120px) rotate(0deg);opacity:0}
+  }
+</style>
+<base target="_blank">
+</head>
+<body>
+
+<div class="hero">
+  <div class="particles" id="particles"></div>
+  <h1>Отель <span>Гильберта</span></h1>
+  <p class="subtitle">Парадокс бесконечности: как полностью заполненный отель вмещает бесконечно много новых гостей</p>
+  <button class="btn" onclick="scrollToTheory()">Исследовать</button>
+  <div class="scroll">листай вниз</div>
+</div>
+
+<div class="container">
+
+<!-- ==================== ТЕОРИЯ ==================== -->
+<div class="section" id="theory">
+  <h2>Теория</h2>
+
+  <div class="card scroll-reveal">
+    <h3>История и происхождение</h3>
+    <p>В <b>1924</b> году немецкий математик <b>Давид Гильберт</b> придумал знаменитый мысленный эксперимент, чтобы наглядно показать студентам, как ведут себя <span class="tag">бесконечные множества</span>. Идея восходит к революционным работам <b>Георга Кантора</b> по теории множеств, заложившим фундамент современной математики в конце XIX века.</p>
+    <p>Кантор доказал, что «размер» бесконечности может быть разным — существуют счётные и несчётные бесконечности. Парадокс Гильберта — это не просто головоломка, а <b>интуитивный мост</b> к формальным теоремам теории множеств.</p>
+  </div>
+
+  <div class="card scroll-reveal">
+    <h3>Классический парадокс</h3>
+    <p>Отель с <b>бесконечным</b> числом номеров полностью занят. Каждому гостю соответствует номер: 1, 2, 3, ... без пропусков. Новый гость приходит — и администратор находит ему место, попросив каждого постояльца перейти в номер с номером на единицу больше. Номер <b>1</b> освобождается!</p>
+    <div class="highlight">Бесконечное множество эквивалентно своему собственному подмножеству — это свойство Дедекинда (бесконечность по Дедекинду). Для конечных множеств такое невозможно.</div>
+  </div>
+
+  <div class="card scroll-reveal">
+    <h3>Свойства счётной бесконечности ℵ₀</h3>
+    <p>Множество натуральных чисел — «наименьшая» бесконечность. Её мощность обозначается <span class="tag">ℵ₀</span> (алеф-ноль, от еврейской буквы алеф). Все счётные множества можно пронумеровать натуральными числами.</p>
+    <div class="steps">
+      <div class="step"><div class="step-number">1</div><div class="step-content">ℵ₀ + 1 = ℵ₀ <span style="color:#7a9cc6">(один новый гость — классический парадокс)</span></div></div>
+      <div class="step"><div class="step-number">2</div><div class="step-content">ℵ₀ + ℵ₀ = ℵ₀ <span style="color:#7a9cc6">(два счётных объединения — счётны)</span></div></div>
+      <div class="step"><div class="step-number">3</div><div class="step-content">ℵ₀ × ℵ₀ = ℵ₀ <span style="color:#7a9cc6">(произведение счётных — счётно, доказывает формула Кантора)</span></div></div>
+      <div class="step"><div class="step-number">4</div><div class="step-content">ℵ₀<sup>n</sup> = ℵ₀ для любого конечного n <span style="color:#7a9cc6">(конечная степень счётного — счётна)</span></div></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card scroll-reveal">
+      <h3>Счётная бесконечность</h3>
+      <p>Множество натуральных чисел <b>N</b>, целых <b>Z</b> и рациональных <b>Q</b> — все счётны. Между ними существует <b>биекция</b> (взаимно однозначное соответствие).</p>
+      <p>Пример: целые числа можно перенумеровать: 0, 1, −1, 2, −2, 3, −3, ... — это показывает, что <b>|Z| = ℵ₀</b>.</p>
+    </div>
+    <div class="card scroll-reveal">
+      <h3>Несчётная бесконечность</h3>
+      <p>Множество вещественных чисел <b>R</b> несчётно — его мощность строго больше ℵ₀. Даже бесконечный отель Гильберта <span style="color:#ff6b6b">не вместит</span> все вещественные числа!</p>
+      <p>Это следствие <b>диагонального аргумента Кантора</b> (1891): любое предполагаемое перечисление вещественных чисел можно дополнить числом, которого в нём нет.</p>
+    </div>
+  </div>
+
+  <div class="card scroll-reveal">
+    <h3>Диагональный аргумент Кантора</h3>
+    <p>Предположим, мы перечислили все вещественные числа отрезка [0,1] в таблицу. Построим новое число, изменив <b>i-ю цифру i-го числа</b>. Это число отличается от каждого в таблице хотя бы в одной цифре — значит, его не было в списке!</p>
+    <div class="highlight">
+      <b>Вывод:</b> Нет биекции между <b>N</b> и <b>R</b>. Мощность континуума <span class="tag">𝔠 = 2<sup>ℵ₀</sup></span> строго больше ℵ₀. Отель Гильберта «размером» ℵ₀ неспособен разместить континуум гостей.
+    </div>
+  </div>
+
+  <div class="card scroll-reveal">
+    <h3>Теорема Кантора-Бернштейна</h3>
+    <p>Если существует инъекция из множества <b>A</b> в <b>B</b> и инъекция из <b>B</b> в <b>A</b>, то существует биекция между ними — их мощности равны.</p>
+    <p style="color:#7a9cc6;font-size:.9rem">Эта теорема позволяет доказывать счётность, находя взаимные вложения, без явного построения нумерации.</p>
+  </div>
+</div>
+
+<!-- ==================== ПРАКТИКА ==================== -->
+<div class="section" id="practice">
+  <h2>Практика</h2>
+
+  <!-- Задача 1 -->
+  <div class="interactive">
+    <h3 style="text-align:center;margin-bottom:1rem">Задача 1: Один новый гость</h3>
+    <p style="text-align:center;color:#7a9cc6;margin-bottom:1rem">Все номера заняты. Как разместить одного нового гостя?</p>
+    <div class="room-grid" id="grid1"></div>
+    <div class="controls">
+      <button class="btn" id="btn1" onclick="startShiftOne()">▶ Переселить всех в n+1</button>
+      <button class="btn secondary" onclick="reset1()">↺ Сброс</button>
+    </div>
+    <div class="log" id="log1">Нажмите ▶, чтобы увидеть пошаговое перемещение гостей...</div>
+  </div>
+
+  <!-- Задача 2 -->
+  <div class="interactive">
+    <h3 style="text-align:center;margin-bottom:1rem">Задача 2: Бесконечный автобус</h3>
+    <p style="text-align:center;color:#7a9cc6;margin-bottom:1rem">Приехал автобус с бесконечным числом пассажиров. Как их разместить?</p>
+    <div class="room-grid" id="grid2"></div>
+    <div class="controls">
+      <button class="btn" id="btn2" onclick="startDoubleShift()">▶ Переселить в 2n (чётные)</button>
+      <button class="btn secondary" onclick="reset2()">↺ Сброс</button>
+    </div>
+    <div class="log" id="log2">Нажмите ▶, чтобы увидеть пошаговое перемещение...</div>
+  </div>
+
+  <!-- Задача 3 -->
+  <div class="interactive">
+    <h3 style="text-align:center;margin-bottom:1rem">Задача 3: Бесконечное число автобусов</h3>
+    <p style="text-align:center;color:#7a9cc6;margin-bottom:1rem">Каждый гость определяется парой (m, n) — автобус и место. Используйте формулу Кантора для нумерации:</p>
+    <div class="formula">k = (m + n − 2)(m + n − 1)/2 + m</div>
+    <p style="text-align:center;color:#7a9cc6;font-size:.9rem">Эта формула устанавливает биекцию между N×N и N, доказывая ℵ₀×ℵ₀ = ℵ₀</p>
+    <div class="input-group">
+      <label>Автобус m:</label>
+      <input type="number" id="m" value="3" min="1" max="5">
+      <label>Место n:</label>
+      <input type="number" id="n" value="2" min="1" max="5">
+      <button class="btn" onclick="runCantor()">▶ Вычислить номер</button>
+    </div>
+    <div class="cantor-viz" id="cantorViz"></div>
+    <div class="log" id="log3">Результат появится здесь</div>
+  </div>
+
+  <!-- Сравнение мощностей -->
+  <div class="interactive">
+    <h3 style="text-align:center;margin-bottom:1rem">Сравнение мощностей</h3>
+    <div class="progress">
+      <div class="prog-item">
+        <h4 id="nat">ℵ₀</h4>
+        <p>Натуральные числа<br>Счётны</p>
+      </div>
+      <div class="prog-item">
+        <h4 id="rat">ℵ₀</h4>
+        <p>Рациональные числа<br>Счётны</p>
+      </div>
+      <div class="prog-item">
+        <h4 id="real" style="color:#ff6b6b">2^ℵ₀</h4>
+        <p>Вещественные числа<br>Несчётны</p>
+      </div>
+    </div>
+    <div class="highlight" style="text-align:center">
+      Отель Гильберта вместит все натуральные и все рациональные, но <b style="color:#ff6b6b">не вместит</b> все вещественные числа!
+    </div>
+    <p style="text-align:center;color:#7a9cc6;font-size:.85rem;margin-top:1rem">
+      Мощность множества всех подмножеств натуральных чисел равна 2<sup>ℵ₀</sup> — это континуум.
+    </p>
+  </div>
+</div>
+
+<!-- ==================== ТЕСТ ==================== -->
+<div class="section" id="quiz">
+  <h2>Интерактивный тест</h2>
+  <div class="interactive" id="quizBox">
+    <p id="qText" style="font-size:1.1rem;margin-bottom:1.5rem;text-align:center">Загрузка...</p>
+    <div class="controls" id="qBtns"></div>
+    <p id="qScore" style="text-align:center;margin-top:1rem;color:#00d4ff"></p>
+  </div>
+</div>
+
+</div>
+
+<div class="footer">
+  <p>Учебно-исследовательская работа | Парадокс Отеля Гильберта | 2025</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+/* ================== Intersection Observer for scroll animations ================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      entry.target.querySelectorAll('.card, .prog-item, .step').forEach((el, i) => {
+        setTimeout(() => el.classList.add('visible'), i * 100);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.section, .card, .prog-item, .step').forEach(el => observer.observe(el));
+
+/* ================== Room Grid ================== */
+function createGrid(id, count, cls = 'occupied') {
+  const g = $(id);
+  g.innerHTML = '';
+  for (let i = 1; i <= count; i++) {
+    const d = document.createElement('div');
+    d.className = `room ${cls}`;
+    d.textContent = i;
+    d.id = `${id}_room_${i}`;
+    d.style.animationDelay = `${i * 0.03}s`;
+    g.appendChild(d);
+  }
+  return Array.from(g.children);
+}
+
+/* ================== Task 1: One new guest ================== */
+let anim1 = null;
+
+function reset1() {
+  if (anim1) clearInterval(anim1);
+  $('btn1').disabled = false;
+  createGrid('grid1', 15, 'occupied');
+  $('log1').innerHTML = 'Все номера <b style="color:#00d4ff">заняты</b>. Нажмите ▶ для пошаговой демонстрации.';
+}
+
+function startShiftOne() {
+  if (anim1) clearInterval(anim1);
+  reset1();
+  $('btn1').disabled = true;
+
+  const rooms = Array.from($('grid1').children);
+  const total = rooms.length;
+  let step = total - 1; // start from last room moving backwards
+  let logHtml = '';
+
+  // Phase 1: Move guests from the end
+  anim1 = setInterval(() => {
+    if (step < 0) {
+      clearInterval(anim1);
+      anim1 = null;
+      $('btn1').disabled = false;
+      return;
+    }
+
+    const room = rooms[step];
+
+    if (step === 0) {
+      // First room becomes NEW guest
+      room.className = 'room leaving';
+      logHtml += `→ Номер 1 <b style="color:#ff6b6b">освободился</b>!<br>`;
+      $('log1').innerHTML = logHtml;
+
+      setTimeout(() => {
+        room.className = 'room new';
+        room.textContent = 'NEW';
+        logHtml += `→ <b style="color:#ff6b6b">Новый гость</b> заселяется в номер 1!<br>`;
+        $('log1').innerHTML = logHtml;
+      }, 400);
+    } else {
+      // Guest moves from room `step+1` to `step+2`
+      const fromNum = step + 1;
+      const toNum = step + 2;
+
+      // Highlight departure
+      room.className = 'room leaving';
+      logHtml += `Гость из ${fromNum} выезжает...<br>`;
+      $('log1').innerHTML = logHtml;
+
+      setTimeout(() => {
+        room.className = 'room moving';
+        room.textContent = toNum;
+        logHtml = logHtml.replace(`Гость из ${fromNum} выезжает...`, `Гость из ${fromNum} → номер <b style="color:#ffd93d">${toNum}</b>`);
+        $('log1').innerHTML = logHtml;
+
+        setTimeout(() => {
+          room.className = 'room occupied';
+        }, 350);
+      }, 300);
+    }
+
+    step--;
+  }, 650);
+}
+
+/* ================== Task 2: Infinite bus ================== */
+let anim2 = null;
+
+function reset2() {
+  if (anim2) clearInterval(anim2);
+  $('btn2').disabled = false;
+  createGrid('grid2', 15, 'occupied');
+  $('log2').innerHTML = 'Все номера <b style="color:#00d4ff">заняты</b>. Нажмите ▶ для пошаговой демонстрации.';
+}
+
+function startDoubleShift() {
+  if (anim2) clearInterval(anim2);
+  reset2();
+  $('btn2').disabled = true;
+
+  const rooms = Array.from($('grid2').children);
+  const total = rooms.length;
+  let idx = total - 1;
+  let logHtml = '';
+  let newGuestCount = 0;
+
+  anim2 = setInterval(() => {
+    if (idx < 0) {
+      clearInterval(anim2);
+      anim2 = null;
+      $('btn2').disabled = false;
+      return;
+    }
+
+    const room = rooms[idx];
+    const oldNum = idx + 1;
+
+    if (oldNum > 7) {
+      // These rooms "disappear" to simulate infinity (last rooms clear for visualization)
+      room.className = 'room free';
+      room.textContent = '';
+      idx--;
+      return;
+    }
+
+    const newNum = oldNum * 2;
+
+    // Animate departure
+    room.className = 'room leaving';
+    logHtml += `Гость ${oldNum} выезжает из номера...<br>`;
+    $('log2').innerHTML = logHtml;
+
+    setTimeout(() => {
+      room.className = 'room moving';
+      room.textContent = newNum;
+      logHtml = logHtml.replace(`Гость ${oldNum} выезжает из номера...`, `Гость ${oldNum} → номер <b style="color:#ffd93d">${newNum}</b>`);
+      $('log2').innerHTML = logHtml;
+
+      setTimeout(() => {
+        room.className = 'room occupied';
+
+        // If the old position was odd, mark it for NEW
+        // Actually we fill freed odd rooms progressively
+        const freedRoomIdx = oldNum - 1; // 0-based
+        if (freedRoomIdx >= 0 && freedRoomIdx < total && rooms[freedRoomIdx].textContent === '') {
+          // Wait a bit then fill
+          setTimeout(() => {
+            const fr = rooms[freedRoomIdx];
+            fr.className = 'room new';
+            fr.textContent = 'NEW' + (++newGuestCount);
+            logHtml += `Новый гость <b style="color:#ff6b6b">NEW${newGuestCount}</b> → номер ${freedRoomIdx + 1}<br>`;
+            $('log2').innerHTML = logHtml;
+          }, 200);
+        }
+      }, 350);
+    }, 300);
+
+    idx--;
+  }, 700);
+}
+
+/* ================== Task 3: Cantor formula with visualization ================== */
+function buildCantorGrid() {
+  const viz = $('cantorViz');
+  viz.innerHTML = '';
+  // 4x5 grid representing buses (rows) and seats (cols)
+  for (let m = 1; m <= 4; m++) {
+    for (let n = 1; n <= 5; n++) {
+      const k = (m + n - 2) * (m + n - 1) / 2 + m;
+      const cell = document.createElement('div');
+      cell.className = 'cantor-cell';
+      cell.dataset.m = m;
+      cell.dataset.n = n;
+      cell.dataset.k = k;
+      cell.textContent = k;
+      cell.title = `Автобус ${m}, место ${n} → номер ${k}`;
+      viz.appendChild(cell);
+    }
+  }
+}
+
+function runCantor() {
+  const m = parseInt($('m').value) || 1;
+  const n = parseInt($('n').value) || 1;
+  const k = (m + n - 2) * (m + n - 1) / 2 + m;
+
+  // Reset cells
+  document.querySelectorAll('.cantor-cell').forEach(c => c.classList.remove('active'));
+
+  // Highlight the selected pair
+  const target = document.querySelector(`.cantor-cell[data-m="${m}"][data-n="${n}"]`);
+  if (target) {
+    target.classList.add('active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  $('log3').innerHTML = `
+    При m=<b>${m}</b>, n=<b>${n}</b>:<br>
+    k = (${m}+${n}−2)·(${m}+${n}−1)/2 + ${m} = <b style="color:#00d4ff;font-size:1.3rem">${k}</b><br>
+    Гость из автобуса ${m}, места ${n} размещается в номере <b>${k}</b>
+  `;
+}
+
+/* ================== Quiz ================== */
+let qIdx = 0, qScore = 0;
+const questions = [
+  { q: "Отель Гильберта полностью занят. Приходит 1 гость. Как его разместить?", a: ["Невозможно","Переселить всех в n+1","Построить новый этаж","Отказать"], c: 1 },
+  { q: "Какая мощность у множества натуральных чисел?", a: ["2^ℵ₀","ℵ₀","Конечна","Не определена"], c: 1 },
+  { q: "Может ли отель Гильберта вместить все рациональные числа?", a: ["Да","Нет","Только половину","Только целые"], c: 0 },
+  { q: "Почему вещественные числа не поместятся в отель?", a: ["Они слишком большие","Мощность больше ℵ₀ — нет биекции","Отель не резиновый","Они отрицательные"], c: 1 },
+  { q: "Формула Кантора используется для...", a: ["Суммирования ряда","Нумерации пар натуральных чисел","Вычисления площади","Решения уравнений"], c: 1 },
+  { q: "Чему равно ℵ₀ + ℵ₀?", a: ["2ℵ₀","ℵ₀","ℵ₁","Не определено"], c: 1 },
+  { q: "Кто предложил парадокс отеля Гильберта?", a: ["Георг Кантор","Давид Гильберт","Рихард Дедекинд","Бертран Рассел"], c: 1 }
+];
+
+function showQ() {
+  const q = questions[qIdx];
+  $('qText').textContent = `Вопрос ${qIdx + 1}/${questions.length}: ${q.q}`;
+  const b = $('qBtns');
+  b.innerHTML = '';
+  q.a.forEach((ans, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = ans;
+    btn.onclick = () => checkQ(i);
+    b.appendChild(btn);
+  });
+}
+
+function checkQ(i) {
+  const q = questions[qIdx];
+  const btns = $('qBtns').children;
+  if (i === q.c) {
+    qScore++;
+    btns[i].style.background = '#22c55e';
+    $('qScore').innerHTML = `✅ Правильно! (${qScore}/${qIdx + 1})`;
+  } else {
+    btns[i].style.background = '#ef4444';
+    btns[q.c].style.background = '#22c55e';
+    $('qScore').innerHTML = `❌ Неверно. Правильный ответ: <b>${q.a[q.c]}</b> (${qScore}/${qIdx + 1})`;
+  }
+  for (let btn of btns) btn.disabled = true;
+
+  qIdx++;
+  if (qIdx < questions.length) {
+    setTimeout(showQ, 1500);
+  } else {
+    setTimeout(() => {
+      $('qText').textContent = `Тест завершён! Результат: ${qScore} из ${questions.length}`;
+      $('qBtns').innerHTML = '<button class="btn" onclick="restartQ()">↺ Пройти ещё раз</button>';
+    }, 1500);
+  }
+}
+
+function restartQ() {
+  qIdx = 0;
+  qScore = 0;
+  showQ();
+  $('qScore').textContent = '';
+}
+
+/* ================== Smooth Scroll & Interactive Effects ================== */
+function scrollToTheory() {
+  const el = document.getElementById('theory');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* Floating particles in hero */
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (6 + Math.random() * 10) + 's';
+    p.style.animationDelay = (Math.random() * 8) + 's';
+    const size = 2 + Math.random() * 4;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.opacity = 0.2 + Math.random() * 0.5;
+    container.appendChild(p);
+  }
+}
+
+/* Floating math symbols in theory section */
+function createMathSymbols() {
+  const theory = document.getElementById('theory');
+  if (!theory) return;
+  const symbols = ['ℵ₀', '∞', 'ℕ', 'ℝ', 'ℚ', 'ℤ', '⊂', '∪', '∩', '∈', '∀', '∃', '→', '↔', 'ℵ'];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement('span');
+    s.className = 'math-symbol';
+    s.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    s.style.left = (5 + Math.random() * 90) + '%';
+    s.style.top = (10 + Math.random() * 80) + '%';
+    s.style.animationDuration = (15 + Math.random() * 15) + 's';
+    s.style.animationDelay = (Math.random() * 10) + 's';
+    s.style.fontSize = (1.2 + Math.random() * 2) + 'rem';
+    theory.style.position = 'relative';
+    theory.appendChild(s);
+  }
+}
+
+/* Parallax scroll effect for hero background */
+window.addEventListener('scroll', () => {
+  const scrolled = window.pageYOffset;
+  const hero = document.querySelector('.hero');
+  if (hero && scrolled < window.innerHeight) {
+    hero.style.backgroundPositionY = (scrolled * 0.4) + 'px';
+    // Subtle fade for hero content
+    const heroContent = hero.querySelectorAll('h1, .subtitle, .btn, .scroll');
+    heroContent.forEach(el => {
+      el.style.opacity = Math.max(0, 1 - scrolled / (window.innerHeight * 0.8));
+      el.style.transform = `translateY(${scrolled * 0.2}px)`;
+    });
+  }
+});
+
+/* Mouse move glow effect on hero */
+document.querySelector('.hero')?.addEventListener('mousemove', (e) => {
+  const rect = e.currentTarget.getBoundingClientRect();
+  const x = ((e.clientX - rect.left) / rect.width) * 100;
+  const y = ((e.clientY - rect.top) / rect.height) * 100;
+  e.currentTarget.style.setProperty('--mouse-x', x + '%');
+  e.currentTarget.style.setProperty('--mouse-y', y + '%');
+  // Update radial gradient to follow mouse
+  e.currentTarget.style.background = `radial-gradient(circle at ${x}% ${y}%, rgba(0,212,255,0.12) 0%, transparent 40%),
+    radial-gradient(circle at ${100-x}% ${100-y}%, rgba(138,43,226,0.08) 0%, transparent 35%),
+    linear-gradient(135deg,#0a0e1a 0%,#151b2d 50%,#0a0e1a 100%)`;
+});
+
+/* Restore original gradient on mouse leave */
+document.querySelector('.hero')?.addEventListener('mouseleave', (e) => {
+  e.currentTarget.style.background = 'linear-gradient(135deg,#0a0e1a 0%,#151b2d 50%,#0a0e1a 100%)';
+});
+
+/* Counter animation for progress items */
+function animateCounters() {
+  const items = document.querySelectorAll('.prog-item h4');
+  items.forEach(el => {
+    const text = el.textContent;
+    // Check if it contains a number to animate
+    if (text.includes('ℵ')) {
+      el.style.animation = 'pulse 2s infinite';
+    }
+  });
+}
+
+/* Enhanced observer with staggered animations */
+const enhancedObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Stagger children animations
+      const cards = entry.target.querySelectorAll('.card');
+      cards.forEach((card, i) => {
+        setTimeout(() => {
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0)';
+        }, i * 120);
+      });
+      // Animate steps with left-slide
+      const steps = entry.target.querySelectorAll('.step');
+      steps.forEach((step, i) => {
+        setTimeout(() => step.classList.add('visible'), i * 150);
+      });
+      // Trigger counter animation for progress items
+      if (entry.target.querySelector('.prog-item')) {
+        animateCounters();
+      }
+    }
+  });
+}, { threshold: 0.1 });
+
+/* Observe all sections */
+document.querySelectorAll('.section').forEach(el => enhancedObserver.observe(el));
+
+/* ================== Init ================== */
+createParticles();
+createMathSymbols();
+reset1();
+reset2();
+buildCantorGrid();
+showQ();
+</script>
+</body>
+</html>
